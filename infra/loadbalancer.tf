@@ -56,7 +56,7 @@ resource "google_compute_health_check" "autoprime_hc" {
   }
 }
 
-# Backend Service que encaminha requisições para a VM
+# Backend Service que encaminha requisições para a VM (com Cloud Armor WAF e Logging)
 resource "google_compute_backend_service" "autoprime_backend" {
   name                  = "autoprime-backend-service"
   project               = var.project_id
@@ -65,6 +65,12 @@ resource "google_compute_backend_service" "autoprime_backend" {
   load_balancing_scheme = "EXTERNAL_MANAGED"
   timeout_sec           = 30
   health_checks         = [google_compute_health_check.autoprime_hc.id]
+  security_policy       = google_compute_security_policy.autoprime_waf.id
+
+  log_config {
+    enable      = true
+    sample_rate = 1.0
+  }
 
   backend {
     group           = google_compute_instance_group.autoprime_ig.id

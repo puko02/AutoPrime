@@ -11,7 +11,7 @@ vm_image              = "ubuntu-os-cloud/ubuntu-2204-lts"
 
 # S1/R7: Substitua pelo IP público /32 da sua conexão de internet (ex: "187.54.12.33/32")
 # NUNCA utilize "0.0.0.0/0" sob pena de penalidade severa na nota!
-allowed_ssh_cidr      = ["138.36.35.102/32"]
+allowed_ssh_cidr      = ["138.204.24.24/32"]
 
 ssh_user              = "autoprime"
 ssh_public_key        = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILdCSYOCYssC2O0YruJhkEf91tLiA1wUOVp/5kxf6yTa burra@MSI"

@@ -48,6 +48,11 @@ output "application_url" {
   value       = "https://${var.domain_name}"
 }
 
+output "waf_policy_name" {
+  description = "Nome da política de segurança Cloud Armor (WAF e Rate Limiting) acoplada ao Load Balancer"
+  value       = google_compute_security_policy.autoprime_waf.name
+}
+
 # S6 — Chaves Criptográficas CMEK
 output "kms_keyring" {
   description = "Nome do KeyRing central do Cloud KMS (S6)"
